@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayGuard for WooCommerce: early access (not built yet)</title>
+  <meta name="description" content="Early access. We're testing whether WooCommerce stores and agencies want alerts when Stripe says paid but the order stays Pending.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script data-goatcounter="https://payguard.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="banner">
+    <p class="wrap"><strong>Early access — not built yet.</strong> We're testing demand with WooCommerce stores and agencies before building.</p>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="wordmark">PayGuard for WooCommerce</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Stripe says paid. WooCommerce still says Pending.</h1>
+          <p class="lede">PayGuard is a planned watcher that checks your Stripe payments against your WooCommerce orders every few minutes, alerts you when they don't match, and can repair stuck orders if you allow it. It doesn't exist yet. Tell us if you'd want it.</p>
+          <p class="cta-row"><a class="cta" href="#pilot">Request Pilot Access</a></p>
+          <p class="micro">Free to join the pilot list. No payment, no card, no commitment.</p>
+        </div>
+
+        <div class="recon" role="img" aria-label="Example reconciliation check: Stripe shows Succeeded, WooCommerce shows Pending payment, flagged as a mismatch.">
+          <div class="recon-inner" aria-hidden="true">
+            <div class="recon-top">
+              <p class="recon-title">Reconciliation check</p>
+              <p class="recon-tag">Example</p>
+            </div>
+            <p class="recon-order">Order #10482</p>
+            <div class="recon-row">
+              <span class="recon-label">Stripe</span>
+              <span class="recon-status status-ok"><span class="dot dot-ok"></span>Succeeded</span>
+              <span class="recon-amount">$128.00</span>
+            </div>
+            <div class="recon-row">
+              <span class="recon-label">WooCommerce</span>
+              <span class="recon-status status-warn"><span class="dot dot-warn"></span>Pending payment</span>
+            </div>
+            <p class="recon-alert">⚠ Mismatch: paid in Stripe, not updated</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="problem-heading">
+      <div class="wrap wrap-copy">
+        <h2 id="problem-heading">The problem</h2>
+        <p>A customer pays through Stripe. The money lands. But the WooCommerce order stays "Pending payment", then gets auto-cancelled, and nothing ships.</p>
+        <p>You usually find out from an angry customer email.</p>
+        <p>If you run client stores, you find out across several dashboards, and you reconcile Stripe and WooCommerce by hand.</p>
+        <p>This happens in the real world: a <a href="https://github.com/woocommerce/woocommerce/issues/66175" target="_blank" rel="noopener">public WooCommerce GitHub issue</a> from 2026 describes Stripe payments succeeding while orders stayed Pending or were cancelled, with 5 affected orders fixed by hand.</p>
+      </div>
+    </section>
+
+    <section class="section section-panel" aria-labelledby="how-heading">
+      <div class="wrap wrap-copy">
+        <h2 id="how-heading">How PayGuard will work</h2>
+        <p class="callout">Planned design. Nothing here is live yet.</p>
+        <ol class="steps">
+          <li>
+            <h3>Check loop.</h3>
+            <p>PayGuard compares recent Stripe payments with WooCommerce order statuses on a schedule, every few minutes, using read-only Stripe access plus a WooCommerce REST connection.</p>
+          </li>
+          <li>
+            <h3>Instant alert.</h3>
+            <p>When Stripe shows a payment succeeded but the matching order is still Pending (or was cancelled), you get an alert by email or Slack with the order and payment details.</p>
+          </li>
+          <li>
+            <h3>Optional safe repair.</h3>
+            <p>If you turn it on, PayGuard marks the stuck order as processing and adds an order note linking the Stripe payment. Every check, alert and change is written to an audit log. Auto-repair is off by default.</p>
+          </li>
+        </ol>
+        <p class="agency-line">Agencies: one dashboard across all your client stores is planned for the $79/mo tier.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pricing-heading">
+      <div class="wrap">
+        <h2 id="pricing-heading">Planned pricing</h2>
+        <p class="plan-badge">Planned pricing — no payment collected today</p>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>Single store</h3>
+            <p class="price">$19/site/mo</p>
+            <ul>
+              <li>One live WooCommerce store on Stripe</li>
+              <li>Mismatch alerts by email or Slack</li>
+              <li>Optional auto-repair with audit log</li>
+              <li>Weekly recovered-revenue summary</li>
+            </ul>
+          </article>
+          <article class="price-card price-card-agency">
+            <h3>Agency</h3>
+            <p class="price">$79/mo for up to 10 sites</p>
+            <ul>
+              <li>Up to 10 client stores</li>
+              <li>One dashboard across all sites</li>
+              <li>Everything in Single store</li>
+              <li>Built for WordPress/WooCommerce agencies</li>
+            </ul>
+          </article>
+        </div>
+        <p class="after-cards">The first 5 pilot stores get free pilot access in exchange for feedback, if we build it.</p>
+      </div>
+    </section>
+
+    <section class="section section-panel" aria-labelledby="faq-heading">
+      <div class="wrap wrap-copy">
+        <h2 id="faq-heading">Questions</h2>
+        <div class="faq">
+          <h3>Is it built yet?</h3>
+          <p>No. PayGuard is not built. This page tests whether enough WooCommerce stores and agencies want it before anyone writes code.</p>
+          <h3>Will it charge me today?</h3>
+          <p>No. We don't collect payments or card details on this page. Prices shown are planned pricing only. Joining the pilot list is free.</p>
+          <h3>How would it connect to Stripe and WooCommerce?</h3>
+          <p>The plan is read-only access to Stripe payments (a restricted Stripe key) plus a WooCommerce REST API key for your store. Nothing connects today, and we don't ask for any keys on this page.</p>
+          <h3>Does it modify orders automatically?</h3>
+          <p>Only if you choose to turn on auto-repair. By default the plan is alert-only. When auto-repair is on, it would mark a matched stuck order as processing and add an order note, and every change would be logged.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pilot" aria-labelledby="pilot-heading">
+      <div class="wrap wrap-copy">
+        <h2 id="pilot-heading">Request pilot access</h2>
+        <p>Five quick questions, about a minute. We'll only use your email to talk about the PayGuard pilot.</p>
+        <iframe
+          id="pilot-frame"
+          class="pilot-frame"
+          loading="lazy"
+          title="PayGuard pilot interest form"
+          width="100%"
+          height="700"
+          frameborder="0"></iframe>
+        <p class="fallback-row"><a id="pilot-fallback" href="https://tally.so/r/7XdJLA" target="_blank" rel="noopener">Open the form in a new tab</a></p>
+        <p class="privacy">We use your answers only to measure demand for PayGuard. No spam, and we never sell your details.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap wrap-copy">
+      <p>PayGuard for WooCommerce is an independent early-access project and is not affiliated with, endorsed by, or sponsored by WooCommerce, Automattic, or Stripe. WooCommerce and Stripe are trademarks of their respective owners.</p>
+      <p class="footer-status">Early access — not built yet.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
